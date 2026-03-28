@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="te" data-lang="te">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ధర్మాధారా · విరాళం | Donate — Dharmādhārā Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+Telugu:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9962A;--goldlt:#E8C46A;--goldpale:#F5E6BB;--bronze:#B8841E;--maroon:#5C1A1A;--deep:#3A0E0E;--deeper:#250A0A;--cream:#FAF5E9;--parch:#F0E8D0;--ink:#1A0808;--inksoft:#3D2222;--border:rgba(201,150,42,0.25);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'EB Garamond','Noto Serif Telugu',Georgia,serif;background:var(--deeper);color:var(--cream);line-height:1.75;overflow-x:hidden;}
+.container{max-width:1060px;margin:0 auto;padding:0 2rem;}
+.sanskrit{font-family:'Cormorant Garamond',serif;font-style:italic;}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.25;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:100%;z-index:999;background:rgba(37,10,10,.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,150,42,.3);display:flex;align-items:center;justify-content:space-between;padding:.5rem 2rem;}
+.nav-back{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--goldlt);font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.06em;opacity:.8;transition:opacity .2s;}
+.nav-back:hover{opacity:1;}
+.nav-title{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.2rem;font-weight:600;}
+#lang-switcher{display:flex;border:1.5px solid rgba(201,150,42,.4);border-radius:2px;overflow:hidden;}
+#lang-switcher button{background:var(--maroon);color:var(--goldlt);border:none;padding:.3rem .9rem;font-family:'EB Garamond',serif;font-size:.88rem;cursor:pointer;transition:all .2s;}
+#lang-switcher button.active{background:var(--gold);color:var(--deep);font-weight:600;}
+
+/* HERO */
+#fund-hero{padding:9rem 2rem 5rem;text-align:center;background:linear-gradient(160deg,rgba(37,10,10,.98),rgba(58,14,14,.9)),repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(201,150,42,.02) 40px,rgba(201,150,42,.02) 41px);position:relative;overflow:hidden;}
+#fund-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(201,150,42,.07),transparent 70%);pointer-events:none;}
+.fh-disc{width:100px;height:100px;background:linear-gradient(145deg,#D4A434,#C9962A 45%,#B8841E);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;box-shadow:0 0 40px rgba(201,150,42,.2),0 8px 24px rgba(0,0,0,.5);}
+.fh-title{font-size:clamp(2.2rem,6vw,4.5rem);color:var(--gold);letter-spacing:.06em;margin-bottom:.4rem;}
+.fh-sub{font-family:'Noto Serif Telugu',serif;font-size:1.1rem;color:rgba(245,230,187,.55);margin-bottom:.8rem;}
+.fh-note{font-style:italic;color:rgba(245,230,187,.4);font-size:.9rem;max-width:500px;margin:0 auto;}
+
+/* CAMPAIGN NAV */
+.campaign-nav{background:rgba(255,255,255,.035);border-top:1px solid rgba(201,150,42,.15);border-bottom:1px solid rgba(201,150,42,.15);padding:0;display:flex;justify-content:center;gap:0;position:sticky;top:52px;z-index:50;}
+.campaign-nav a{padding:1rem 2rem;color:rgba(245,230,187,.5);text-decoration:none;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:2px solid transparent;transition:all .2s;display:flex;align-items:center;gap:.5rem;}
+.campaign-nav a:hover{color:var(--goldlt);border-color:rgba(201,150,42,.4);}
+
+/* CAMPAIGN SECTION */
+.campaign{padding:5rem 0;border-bottom:1px solid rgba(201,150,42,.1);}
+.campaign:last-child{border-bottom:none;}
+.cam-header{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;margin-bottom:3rem;}
+.cam-icon-disc{width:80px;height:80px;background:linear-gradient(145deg,#D4A434,#C9962A 45%,#B8841E);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cam-header-text .cam-label{font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+.cam-header-text h2{font-size:clamp(1.8rem,3.5vw,2.8rem);color:var(--goldlt);line-height:1.1;}
+.cam-header-text .cam-sub{color:rgba(245,230,187,.45);font-size:.9rem;margin-top:.3rem;}
+
+.cam-body{display:grid;grid-template-columns:1fr 360px;gap:3rem;align-items:start;}
+.cam-story p{color:rgba(245,230,187,.7);margin-bottom:1rem;font-size:1rem;line-height:1.75;}
+.cam-story h3{color:var(--goldlt);font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin:2rem 0 .6rem;}
+.cam-story ul{list-style:none;padding:0;}
+.cam-story ul li{padding:.4rem 0 .4rem 1.2rem;position:relative;border-bottom:1px solid rgba(201,150,42,.08);font-size:.92rem;color:rgba(245,230,187,.65);}
+.cam-story ul li::before{content:'—';position:absolute;left:0;color:var(--gold);opacity:.4;}
+.cam-quote{border-left:2px solid rgba(201,150,42,.35);padding:.8rem 1.2rem;background:rgba(201,150,42,.05);margin:1.5rem 0;font-style:italic;color:rgba(245,230,187,.65);font-size:.92rem;}
+
+/* DONATE CARD */
+.donate-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,150,42,.22);padding:2rem;position:sticky;top:110px;}
+.dc-title{font-family:'Cormorant Garamond',serif;color:var(--goldlt);font-size:1.2rem;margin-bottom:.3rem;}
+.dc-sub{font-size:.75rem;color:rgba(245,230,187,.35);margin-bottom:1.2rem;}
+.dc-total{font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--gold);font-weight:600;margin:.5rem 0;}
+.dc-row{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid rgba(201,150,42,.1);font-size:.88rem;}
+.dc-row span:first-child{color:rgba(245,230,187,.6);}
+.dc-row span:last-child{color:var(--gold);}
+.dc-total-row{background:rgba(201,150,42,.1);padding:.6rem .8rem;display:flex;justify-content:space-between;margin-top:.4rem;}
+.dc-total-row span:first-child{color:var(--goldlt);}
+.dc-total-row span:last-child{color:var(--gold);font-size:1.2rem;font-weight:600;}
+.progress-wrap{margin:1.5rem 0;}
+.progress-label{display:flex;justify-content:space-between;font-size:.75rem;color:rgba(245,230,187,.4);margin-bottom:.4rem;}
+.progress-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--goldlt));border-radius:3px;transition:width 1.5s ease;width:0;}
+.urgency-note{background:rgba(201,150,42,.06);border-left:2px solid rgba(201,150,42,.4);padding:.6rem .8rem;font-size:.78rem;color:rgba(245,230,187,.5);margin:1rem 0;}
+.dc-btn{display:block;width:100%;text-align:center;background:var(--gold);color:var(--deep);padding:.9rem;font-family:'Cormorant Garamond',serif;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;border:none;cursor:pointer;transition:all .2s;margin-top:1.2rem;}
+.dc-btn:hover{background:var(--goldlt);}
+.dc-btn-outline{display:block;width:100%;text-align:center;border:1px solid rgba(201,150,42,.4);color:var(--goldlt);padding:.7rem;font-family:'Cormorant Garamond',serif;font-size:.88rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:all .2s;margin-top:.6rem;}
+.dc-btn-outline:hover{background:rgba(201,150,42,.06);}
+.dc-contact{text-align:center;font-size:.72rem;color:rgba(245,230,187,.3);margin-top:1rem;}
+.dc-contact a{color:rgba(201,150,42,.6);text-decoration:none;}
+.tier-grid{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0;}
+.tier{background:rgba(255,255,255,.03);border:1px solid rgba(201,150,42,.12);padding:.65rem .8rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .2s;}
+.tier:hover{border-color:rgba(201,150,42,.4);background:rgba(201,150,42,.06);}
+.tier-label{font-size:.82rem;color:rgba(245,230,187,.65);}
+.tier-amount{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.1rem;}
+
+/* IMPACT BOX */
+.impact-box{background:rgba(255,255,255,.03);border:1px solid rgba(201,150,42,.12);padding:1.2rem;margin-top:1rem;}
+.impact-box h4{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.8rem;}
+.impact-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.8rem;border-bottom:1px solid rgba(201,150,42,.07);}
+.impact-row:last-child{border:none;}
+.impact-row span:first-child{color:rgba(201,150,42,.7);}
+.impact-row span:last-child{color:rgba(245,230,187,.55);}
+
+/* PHASE BLOCKS */
+.phase-blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0;}
+.phase-block{background:rgba(255,255,255,.03);border:1px solid rgba(201,150,42,.12);padding:1rem;text-align:center;}
+.phase-block .pb-num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(201,150,42,.3);font-weight:600;}
+.phase-block h4{font-size:.9rem;color:var(--goldlt);margin:.2rem 0;}
+.phase-block p{font-size:.78rem;color:rgba(245,230,187,.45);}
+
+/* COW SPONSORSHIP TIERS */
+.cow-tiers{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.5rem 0;}
+.cow-tier{background:rgba(255,255,255,.03);border:1px solid rgba(201,150,42,.15);padding:1rem;text-align:center;cursor:pointer;transition:all .2s;}
+.cow-tier:hover{border-color:var(--gold);background:rgba(201,150,42,.06);}
+.ct-icon{font-size:1.6rem;margin-bottom:.3rem;}
+.ct-name{font-family:'Cormorant Garamond',serif;color:var(--goldlt);font-size:1rem;}
+.ct-amount{color:var(--gold);font-size:1.3rem;font-family:'Cormorant Garamond',serif;}
+.ct-desc{font-size:.72rem;color:rgba(245,230,187,.45);margin-top:.2rem;}
+
+/* CHITRAKOOTAM PHOTOS */
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.5rem 0;}
+.photo-ph{aspect-ratio:4/3;background:rgba(255,255,255,.04);border:1px dashed rgba(201,150,42,.2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;color:rgba(201,150,42,.35);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;}
+.photo-ph span:first-child{font-size:1.6rem;opacity:.5;}
+
+/* TOTAL IMPACT */
+#total-impact{padding:5rem 0;text-align:center;}
+.impact-total-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem;}
+.it-card{background:rgba(255,255,255,.04);border:1px solid rgba(201,150,42,.15);padding:2rem 1rem;text-align:center;}
+.it-icon{margin-bottom:.8rem;}
+.it-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--gold);font-weight:600;}
+.it-label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,230,187,.4);margin-top:.3rem;}
+
+/* LANG */
+[data-lang="te"] .en-only{display:none!important;}
+[data-lang="en"] .te-only{display:none!important;}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .cam-body{grid-template-columns:1fr;}
+  .donate-card{position:static;}
+  .impact-total-grid{grid-template-columns:1fr 1fr;}
+  .phase-blocks{grid-template-columns:1fr;}
+  .cow-tiers{grid-template-columns:1fr 1fr;}
+  .campaign-nav{gap:0;flex-wrap:wrap;}
+  .campaign-nav a{padding:.7rem 1rem;font-size:.65rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-back">← <span class="te-only">ముఖ పేజీ</span><span class="en-only">Home</span></a>
+  <span class="nav-title te-only">విరాళం · ధర్మంలో భాగస్వామ్యం</span>
+  <span class="nav-title en-only">Support · Participation in Dharma</span>
+  <div id="lang-switcher">
+    <button class="active" onclick="setLang('te')">తెలుగు</button>
+    <button onclick="setLang('en')">English</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="fund-hero">
+  <div class="fh-disc">
+    <svg width="68" height="68" viewBox="0 0 68 68" id="fh-logo"></svg>
+  </div>
+  <h1 class="fh-title te-only">ధర్మంలో భాగస్వాములు కండి</h1>
+  <h1 class="fh-title en-only">Participate in Dharma</h1>
+  <p class="fh-sub te-only">ధర్మాధారా ట్రస్ట్ · నెల్లూరు / హైదరాబాద్</p>
+  <p class="fh-sub en-only">Dharmādhārā Trust · Nellore / Hyderabad</p>
+  <p class="fh-note te-only">దానం కాదు — ధర్మానికి భాగస్వామ్యం. ఒక్క తరం చేసిన సేవ వేయి తరాలకు ఆశీర్వాదం అవుతుంది.</p>
+  <p class="fh-note en-only">Not charity — participation in Dharma. Service rendered in one generation becomes a blessing for a thousand.</p>
+</section>
+
+<!-- CAMPAIGN NAV -->
+<nav class="campaign-nav">
+  <a href="#vidya"><svg width="20" height="18" viewBox="0 0 130 110" id="cnav-hamsa"></svg> <span class="te-only">సమగ్ర విద్య</span><span class="en-only">Vidyā</span></a>
+  <a href="#yajna"><svg width="18" height="18" viewBox="0 0 100 100" id="cnav-agni"></svg> <span class="te-only">యజ్ఞ నిర్వాహణ</span><span class="en-only">Yajña</span></a>
+  <a href="#chitrakootam"><svg width="20" height="20" viewBox="0 0 110 110" id="cnav-padma"></svg> Chitrakootam</a>
+  <a href="#gaushala"><svg width="24" height="18" viewBox="0 0 220 170" id="cnav-dhenu"></svg> <span class="te-only">గోశాల</span><span class="en-only">Gauśālā</span></a>
+</nav>
+
+<!-- ══════════════════════════════════════════════
+     CAMPAIGN 1 — SAMAGRA VIDYA
+══════════════════════════════════════════════ -->
+<section class="campaign" id="vidya">
+<div class="container">
+  <div class="cam-header">
+    <div class="cam-icon-disc"><svg width="50" height="46" viewBox="0 0 130 110" id="vidya-hamsa"></svg></div>
+    <div class="cam-header-text">
+      <div class="cam-label">Campaign 01 · <span class="te-only">సమగ్ర విద్య</span><span class="en-only">Samagra Vidyā</span></div>
+      <h2 class="te-only">ధర్మాధారా గురుకుల పాఠశాల</h2>
+      <h2 class="en-only">Dharmādhārā Gurukula Pāṭhaśālā</h2>
+      <div class="cam-sub te-only">చిలుకూరు ప్రాంగణం, హైదరాబాద్ · స్వామి అమృతానంద సరస్వతి పాఠ్యక్రమం</div>
+      <div class="cam-sub en-only">Chilkur Campus, Hyderabad · Based on Svāmī Amṛtānanda Sarasvatī's Pāṭhyakrama</div>
+    </div>
+  </div>
+  <div class="cam-body">
+    <div class="cam-story">
+      <div class="te-only">
+        <p>విద్య మరియు కళ ఒకటి కాదు — ఇది శాస్త్రీయ సంప్రదాయంలో మూలభూతమైన భేదం. <em>విద్యా</em> అనగా విముక్తిని ఇచ్చే జ్ఞానం. ముండకోపనిషత్తు రెండు రకాల విద్యలను పేర్కొంటుంది: పర విద్య (బ్రహ్మ జ్ఞానం) మరియు అపర విద్య (లౌకిక శాస్త్రాలు). ధర్మాధారా గురుకుల పాఠశాల ఈ రెండింటినీ ఒకే ఛాదస్సు కింద నేర్పిస్తుంది.</p>
+        <p>ఉపనయనం అనంతరం 7-8 సంవత్సరాల వయసులో విద్యార్థులు ప్రవేశిస్తారు. 12 సంవత్సరాల అనంతరం వారు విద్యా స్నాతక్ పట్టా పొందుతారు — భారతీయ జ్ఞాన వ్యవస్థలో పరిపూర్ణ జ్ఞానం పొందిన వారిగా.</p>
+      </div>
+      <div class="en-only">
+        <p>Vidyā and Kalā are not the same — this is a foundational distinction of the Śāstric tradition. <em>Vidyā</em>, from the root <em>vid</em> (to know), is that knowledge which liberates. The Muṇḍaka Upaniṣad distinguishes two: Parā Vidyā (Brahma-jñāna) and Aparā Vidyā (worldly sciences). Dharmādhārā Gurukula Pāṭhaśālā integrates both under one roof.</p>
+        <p>Students enter at age 7–8 (post-Upanayana) and complete their Vidyā-Snatak at approximately age 19–20. This corresponds to the traditional Brahmacharya period — the formative years when Dharma becomes lived reality, not intellectual concept.</p>
+      </div>
+
+      <div class="phase-blocks">
+        <div class="phase-block">
+          <div class="pb-num">I</div>
+          <h4 class="te-only">వాక్ నిర్మాణ</h4>
+          <h4 class="en-only">Foundation</h4>
+          <p>Years 1–4</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="te-only">కోశ, కావ్య, వ్యాకరణ, న్యాయ</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="en-only">Kosha, Kāvya, Vyākaraṇa, Nyāya</p>
+        </div>
+        <div class="phase-block">
+          <div class="pb-num">II</div>
+          <h4 class="te-only">వైదిక పద్ధతి</h4>
+          <h4 class="en-only">Elaboration</h4>
+          <p>Years 5–8</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="te-only">మీమాంస, జ్యోతిష, యోగ, ధర్మశాస్త్రం</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="en-only">Mīmāṃsā, Jyotiṣa, Yoga, Dharmaśāstra</p>
+        </div>
+        <div class="phase-block">
+          <div class="pb-num">III</div>
+          <h4 class="te-only">సంయోజన</h4>
+          <h4 class="en-only">Integration</h4>
+          <p>Years 9–12</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="te-only">పురాణ, ఇతిహాస, అర్థశాస్త్రం, వేదాంతం</p>
+          <p style="font-size:.72rem;color:rgba(245,230,187,.35);margin-top:.4rem;" class="en-only">Purāṇa, Itihāsa, Arthaśāstra, Vedānta</p>
+        </div>
+      </div>
+
+      <div class="cam-quote">
+        <span class="te-only">సత్యం వద | ధర్మం చర | స్వాధ్యాయాన్ మా ప్రమదః</span>
+        <span class="en-only">Satyam Vada | Dharmam Chara | Svadhyayan Ma Pramadah<br>Speak Truth · Walk Dharma · Never be negligent in Self-Study</span>
+        <p style="font-size:.78rem;margin-top:.3rem;opacity:.5;">— Taittirīya Upaniṣad</p>
+      </div>
+
+      <h3 class="te-only">మీ సహాయం ఎలా ఉపయోగపడుతుంది</h3>
+      <h3 class="en-only">How Your Support Is Used</h3>
+      <ul>
+        <li class="te-only">ఆచార్యుల వేతనాలు మరియు నివాస సదుపాయాలు</li>
+        <li class="en-only">Ācārya salaries, stipends, and residential accommodation</li>
+        <li class="te-only">విద్యార్థుల పోషణ — భోజనం, వసతి, దుస్తులు</li>
+        <li class="en-only">Student sustenance — meals, lodging, clothing</li>
+        <li class="te-only">మూల గ్రంథాలు — అమరకోశ, అష్టాధ్యాయి, తర్కసంగ్రహ, భగవద్గీత</li>
+        <li class="en-only">Primary texts — Amarakośa, Aṣṭādhyāyī, Tarkasaṃgraha, Bhagavad Gītā</li>
+        <li class="te-only">గురుకుల మౌలిక సదుపాయాల నిర్మాణం మరియు నిర్వహణ</li>
+        <li class="en-only">Campus infrastructure — classrooms, library, ritual hall construction &amp; maintenance</li>
+        <li class="te-only">విద్యా పర్యటనలు — కాశీ, శృంగేరి, చిలుకూరు</li>
+        <li class="en-only">Educational pilgrimages to Kāśī, Śṛṅgerī, and Chilkur</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="donate-card">
+        <div class="dc-title te-only">సమగ్ర విద్యా నిధి</div>
+        <div class="dc-title en-only">Samagra Vidyā Fund</div>
+        <div class="dc-sub te-only">గురుకుల నడుపుటకు మీ సహాయం అత్యవసరం</div>
+        <div class="dc-sub en-only">Running the Gurukula requires sustained community support</div>
+
+        <div class="tier-grid">
+          <div class="tier">
+            <span class="tier-label te-only">🕯 ఒక విద్యార్థికి నెలవారీ పోషణ</span>
+            <span class="tier-label en-only">🕯 Monthly student support</span>
+            <span class="tier-amount">₹5,000</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">📜 ఒక ఆచార్యుని మాసిక వేతనం</span>
+            <span class="tier-label en-only">📜 Monthly Ācārya honorarium</span>
+            <span class="tier-amount">₹15,000</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🏛 గ్రంథాలయ నిర్మాణం</span>
+            <span class="tier-label en-only">🏛 Library infrastructure</span>
+            <span class="tier-amount">₹50,000+</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🌟 సంవత్సర పోషకత్వం</span>
+            <span class="tier-label en-only">🌟 Annual sponsorship</span>
+            <span class="tier-amount">₹1,00,000</span>
+          </div>
+        </div>
+
+        <div class="impact-box">
+          <h4 class="te-only">మీ విరాళం ఫలితం</h4>
+          <h4 class="en-only">Your Impact</h4>
+          <div class="impact-row"><span>₹5,000/month</span><span class="te-only">1 విద్యార్థి పూర్తి పోషణ</span><span class="en-only">1 student fully sustained</span></div>
+          <div class="impact-row"><span>₹60,000/year</span><span class="te-only">1 ఆచార్యుని వేతనం</span><span class="en-only">1 Ācārya's annual honorarium</span></div>
+          <div class="impact-row"><span>₹1,00,000</span><span class="te-only">గ్రంథ సేకరణ</span><span class="en-only">Full text library set</span></div>
+        </div>
+
+        <a href="mailto:dharmadhara.trust@gmail.com?subject=Samagra Vidya Donation" class="dc-btn">
+          <span class="te-only">✦ విరాళం గురించి సంప్రదించండి</span>
+          <span class="en-only">✦ Contact Us to Donate</span>
+        </a>
+        <div class="dc-contact">dharmadhara.trust@gmail.com<br><span style="opacity:.6;">80G Tax Exempt</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CAMPAIGN 2 — YAJNA NIRVAHANA
+══════════════════════════════════════════════ -->
+<section class="campaign" id="yajna">
+<div class="container">
+  <div class="cam-header">
+    <div class="cam-icon-disc"><svg width="44" height="44" viewBox="0 0 100 100" id="yajna-agni-h"></svg></div>
+    <div class="cam-header-text">
+      <div class="cam-label">Campaign 02 · <span class="te-only">యజ్ఞ నిర్వాహణ</span><span class="en-only">Yajña Nirvāhaṇa</span></div>
+      <h2 class="te-only">యజ్ఞ &amp; సోమ యాగ నిధి</h2>
+      <h2 class="en-only">Yajña &amp; Soma Yāga Fund</h2>
+      <div class="cam-sub te-only">లోక క్షేమార్థం నిస్వార్థ సమర్పణ</div>
+      <div class="cam-sub en-only">Selfless offerings for universal welfare (loka-kṣema)</div>
+    </div>
+  </div>
+  <div class="cam-body">
+    <div class="cam-story">
+      <div class="te-only">
+        <p>యజ్ఞం అనగా కేవలం అగ్నికర్మ కాదు — నిస్వార్థ సమర్పణ. భగవద్గీత (3.10) పేర్కొంటుంది: "సహయజ్ఞాః ప్రజాః సృష్ట్వా పురోవాచ ప్రజాపతిః" — సృష్టిలో మొదటి నుండే యజ్ఞం మానవ కర్తవ్యం.</p>
+        <p>పంచ మహాయజ్ఞాలు — దేవ యజ్ఞ, ఋషి యజ్ఞ, పితృ యజ్ఞ, మనుష్య యజ్ఞ, భూత యజ్ఞ — గృహస్థ జీవన ఆధారం. ధర్మాధారా సోమ యాగాలు ఒక్క కులమో, వర్గమో కాదు — మొత్తం సమాజం యొక్క క్షేమం కోసం నిర్వహిస్తుంది.</p>
+      </div>
+      <div class="en-only">
+        <p>Yajña is not merely a fire ritual — it is nisvārtha samarpaṇa (selfless offering). The Bhagavad Gītā (3.10) states that from the very beginning of creation, Prajāpati established yajña as the means of human flourishing.</p>
+        <p>The Pañca Mahāyajña — offerings to devas, ṛṣis, pitṛs, guests, and all beings — is the daily obligation of every householder. Dharmādhārā's Soma Yāgas are performed for the welfare of all creation, not for any individual, caste, or community.</p>
+      </div>
+
+      <div class="cam-quote">
+        <span class="sanskrit">"অন্নাদ్ ভবন্তি ভূতানি পর্জন্যাদন্নসম্ভవঃ ।<br>যজ্ঞাদ্ ভবতি পর্জন্যো যজ্ঞঃ কর্মসমুদ্ভবঃ ॥"</span><br>
+        <p style="font-size:.82rem;margin-top:.4rem;opacity:.6;">Bhagavad Gītā 3.14 — "From food come beings, from rain comes food, from sacrifice comes rain."</p>
+      </div>
+
+      <h3 class="te-only">ఏ కార్యాలకు నిధి అవసరం</h3>
+      <h3 class="en-only">What Your Support Funds</h3>
+      <ul>
+        <li class="te-only">యజ్ఞ సామగ్రి — సమిధలు, హోమ సామగ్రి, నెయ్యి, ఔషధ మూలికలు</li>
+        <li class="en-only">Ritual materials — samidha (sacred wood), homa sāmagrī, ghee, medicinal herbs</li>
+        <li class="te-only">వైదికుల సహాయం — ఋత్విక్కులు, ఉద్గాతలు, అధ్వర్యులు</li>
+        <li class="en-only">Ṛtvik honoraria — Hotā, Udgātā, Adhvaryu, Brahman participants</li>
+        <li class="te-only">యజ్ఞ వేదిక నిర్మాణం మరియు నిర్వహణ</li>
+        <li class="en-only">Yajña-śālā construction and maintenance — the sacred fire hall</li>
+        <li class="te-only">సోమ లత సేకరణ మరియు పంచ గవ్య తయారీ</li>
+        <li class="en-only">Soma-latā procurement and Pañca-gavya preparation</li>
+        <li class="te-only">అతిథి సత్కారం — యజ్ఞంలో పాల్గొనే వారి భోజన వసతి</li>
+        <li class="en-only">Atithi satkaraṇa — hospitality for all participants</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="donate-card">
+        <div class="dc-title te-only">యజ్ఞ నిధి</div>
+        <div class="dc-title en-only">Yajña Support Fund</div>
+        <div class="dc-sub te-only">ప్రతి సోమ యాగానికి సహాయపడండి</div>
+        <div class="dc-sub en-only">Sponsor a Soma Yāga for universal welfare</div>
+
+        <div class="tier-grid">
+          <div class="tier">
+            <span class="tier-label te-only">🔥 ఏకాహ యజ్ఞ పోషణ</span>
+            <span class="tier-label en-only">🔥 Ekāha Yajña (one-day)</span>
+            <span class="tier-amount">సంప్రదించండి</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🔥 అహీన యజ్ఞ పోషణ</span>
+            <span class="tier-label en-only">🔥 Ahīna Yajña (multi-day)</span>
+            <span class="tier-amount">సంప్రదించండి</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🕯 ఋత్విక్ సహాయం</span>
+            <span class="tier-label en-only">🕯 Ṛtvik support</span>
+            <span class="tier-amount">₹11,000+</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🌿 హోమ సామగ్రి నిధి</span>
+            <span class="tier-label en-only">🌿 Homa sāmagrī fund</span>
+            <span class="tier-amount">₹5,100+</span>
+          </div>
+        </div>
+
+        <div class="urgency-note">
+          <span class="te-only">⚠ యజ్ఞ నిర్వాహణ వివరాలు మరియు ఖర్చు వివరాల కోసం నేరుగా సంప్రదించండి.</span>
+          <span class="en-only">⚠ Contact us directly for specific Yajña costs, dates, and sponsorship packages.</span>
+        </div>
+
+        <a href="mailto:dharmadhara.trust@gmail.com?subject=Yajna Fund Enquiry" class="dc-btn">
+          <span class="te-only">✦ యజ్ఞ నిధి గురించి సంప్రదించండి</span>
+          <span class="en-only">✦ Enquire About Yajña Sponsorship</span>
+        </a>
+        <div class="dc-contact">dharmadhara.trust@gmail.com<br><span style="opacity:.6;">80G Tax Exempt</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CAMPAIGN 3 — CHITRAKOOTAM
+══════════════════════════════════════════════ -->
+<section class="campaign" id="chitrakootam">
+<div class="container">
+  <div class="cam-header">
+    <div class="cam-icon-disc"><svg width="48" height="48" viewBox="0 0 110 110" id="chitra-padma-h"></svg></div>
+    <div class="cam-header-text">
+      <div class="cam-label">Campaign 03 · <span class="te-only">జీర్ణోద్ధారణ</span><span class="en-only">Jirnoddhāraṇa</span></div>
+      <h2>Chitrakootam Restoration</h2>
+      <div class="cam-sub te-only">నెల్లూరు తల్పగిరి శ్రీ రంగనాథస్వామి ఆలయం · 1835 నాటి వారసత్వం</div>
+      <div class="cam-sub en-only">Sri Talpagiri Ranganathaswamy Temple, Nellore · 1835 Heritage</div>
+    </div>
+  </div>
+  <div class="cam-body">
+    <div class="cam-story">
+      <div class="te-only">
+        <p>1835 సంవత్సరంలో శ్రీ ఎరగుడిపాటి వెంకటాచలం పంతులు గారు నిర్మించిన చిత్రకూటం — తల్పగిరి రంగనాథస్వామి ఆలయం ఉత్సవాలకు అనుబంధ నిర్మాణం. "చిత్ర-కూటం" అనగా "చిత్రాల సమాహారం" — ఈ పేరుకు తగినట్లే ఇక్కడ అపురూప కళాఖండాలు ఉన్నాయి.</p>
+        <p>తంజావూరు సాంప్రదాయంలో రూపొందించిన దశావతార గోడ చిత్రాలు, పాలీక్రోమ్ కలప నక్కీసు అట్ట (మత్స్యావతార కేంద్రంగా), మరియు 7 బాలకృష్ణ తంజావూరు రివర్స్ గ్లాస్ పెయింటింగ్‌లు ఈ నిర్మాణంలో ఉన్నాయి. ఇవన్నీ నేటికి ప్రమాదకర స్థితిలో ఉన్నాయి.</p>
+      </div>
+      <div class="en-only">
+        <p>Built in 1835 by Sri Yeragudipati Venkatachalam Panthulu, Chitrakootam is an ancillary mandapa of the Talpagiri Ranganathaswamy Temple — the presiding deities rest here during annual procession rites. The name means "collection of pictures" in Telugu.</p>
+        <p>The structure houses Tanjore-school wall paintings of the Dasavatara (on all four sides, 8.96m × 1.91m per side), a polychrome carved wood ceiling with a detached Matsyavatara panel, and 7 Tanjore reverse glass paintings of Balakrishna. All three categories are in urgent need of professional conservation.</p>
+      </div>
+
+      <div class="photo-grid">
+        <div class="photo-ph"><span>🖼️</span><span class="te-only">గోడ చిత్రాలు</span><span class="en-only">Wall Paintings</span></div>
+        <div class="photo-ph"><span>🖼️</span><span class="te-only">కలప అట్ట</span><span class="en-only">Wood Ceiling</span></div>
+        <div class="photo-ph"><span>🖼️</span><span class="te-only">గ్లాస్ పెయింటింగ్‌లు</span><span class="en-only">Glass Paintings</span></div>
+        <div class="photo-ph"><span>🖼️</span><span class="te-only">నష్టాల వివరాలు</span><span class="en-only">Damage Assessment</span></div>
+      </div>
+
+      <h3 class="te-only">నష్టాల వివరాలు — ఇందస్ ఆర్ట్ కన్జర్వేషన్ సర్వీసెస్ (ఏప్రిల్ 2024)</h3>
+      <h3 class="en-only">Damage Assessment — Indus Art Conservation Services (April 2024)</h3>
+      <ul>
+        <li class="te-only">గోడ చిత్రాలపై భారీ మసి, ధూళి పేరుకుపోవడం — అసలు రంగులు మాయమవుతున్నాయి</li>
+        <li class="en-only">Heavy soot and grime accumulation on wall paintings — original Tanjore-school colours obliterated</li>
+        <li class="te-only">పూర్వ జోక్యంలో మొత్తం నేపథ్యంపై తెల్ల ఎనామెల్ పెయింట్ వేశారు — అసలు రంగు మాయమైంది</li>
+        <li class="en-only">Prior intervention covered entire background with white enamel paint, obscuring original figural composition</li>
+        <li class="te-only">మత్స్యావతార ప్యానెల్ కలప అట్ట నుండి విడిపోయి క్రింద పడి ఉంది — అత్యవసర పని అవసరం</li>
+        <li class="en-only">Matsyavatara panel detached from polychrome wood ceiling and found lying in premises — immediate adhesion required</li>
+        <li class="te-only">మూలాల పెరుగుదల వల్ల గోడలలో పగుళ్ళు మరియు రంగు నష్టం</li>
+        <li class="en-only">Root growth causing structural cracks and irreversible paint loss at multiple points</li>
+        <li class="te-only">జీవ క్షయం — శిలీంధ్రాలు, నాచు, పాచి — నిర్మాణం మరియు చిత్రాలకు నష్టం</li>
+        <li class="en-only">Biodeterioration (fungi, algae, moss) causing irreversible damage to structural plaster and painted surfaces</li>
+        <li class="te-only">7 తంజావూరు రివర్స్ గ్లాస్ పెయింటింగ్‌లకు గోల్డ్ లీఫ్ చీకటి పడింది, ఫ్రేమ్‌లు పాడయ్యాయి</li>
+        <li class="en-only">7 Tanjore reverse glass paintings with darkened gold leaf, flaking paint, and severely worn frames</li>
+        <li class="te-only">చిత్రాలకు చాలా దగ్గరగా విద్యుత్ తీగలు — అగ్నిప్రమాదం ప్రమాదం</li>
+        <li class="en-only">Electrical wiring placed dangerously close to all painted surfaces — fire hazard</li>
+      </ul>
+
+      <h3 class="te-only">పునరుద్ధరణ ప్రణాళిక</h3>
+      <h3 class="en-only">Conservation Plan</h3>
+      <div class="te-only">
+        <p>AIC (American Institute for Conservation) మరియు ICOM ప్రమాణాలకు అనుగుణంగా సంరక్షణ జరుగుతుంది. మొత్తం కాలం: 4–5 నెలలు.</p>
+      </div>
+      <div class="en-only">
+        <p>Conservation will follow AIC (American Institute for Conservation) and ICOM standards. Total duration: 4–5 months. Indus Art Conservation Services, Bengaluru.</p>
+      </div>
+      <ul>
+        <li class="te-only"><strong style="color:var(--goldlt);">గోడ చిత్రాలు</strong> — మసి మరియు ఎనామెల్ తొలగింపు, పగుళ్ళు పూరించడం, రంగు పొర స్థిరీకరణ, నష్ట ప్రాంతాల సమగ్రీకరణ</li>
+        <li class="en-only"><strong style="color:var(--goldlt);">Wall paintings</strong> — soot removal, enamel overpaint removal, crack filling, paint layer consolidation, integration of losses</li>
+        <li class="te-only"><strong style="color:var(--goldlt);">కలప అట్ట</strong> — శుభ్రపరచడం, విడిపోయిన ప్యానెల్ తిరిగి జోడించడం, పాడైన దూలాలు మార్చడం, కన్జర్వేషన్ వార్నిష్</li>
+        <li class="en-only"><strong style="color:var(--goldlt);">Wood ceiling</strong> — deep cleaning, re-adhesion of detached Matsyavatara panel, rafter replacement, conservation varnish</li>
+        <li class="te-only"><strong style="color:var(--goldlt);">గ్లాస్ పెయింటింగ్‌లు</strong> — బెంగళూరులోని ఇందస్ కేంద్రంలో శాస్త్రీయంగా పునరుద్ధరించడం, సురక్షిత రవాణా</li>
+        <li class="en-only"><strong style="color:var(--goldlt);">Glass paintings</strong> — treated at Indus Art Conservation Services, Bengaluru, with safe packaging and transport</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="donate-card">
+        <div class="dc-title">Chitrakootam Fund</div>
+        <div class="dc-sub">Indus Art Conservation Services · FY 2024–25</div>
+        <div class="dc-total">₹28,80,500</div>
+
+        <div class="dc-row">
+          <span class="te-only">గోడ చిత్రాలు (4 వైపులు)</span>
+          <span class="en-only">Wall paintings (4 sides)</span>
+          <span>₹27,12,500</span>
+        </div>
+        <div class="dc-row">
+          <span class="te-only">పాలీక్రోమ్ కలప అట్ట</span>
+          <span class="en-only">Polychrome wood ceiling</span>
+          <span style="color:rgba(245,230,187,.5);" class="te-only">అంచనాలో</span>
+          <span style="color:rgba(245,230,187,.5);" class="en-only">Included</span>
+        </div>
+        <div class="dc-row">
+          <span class="te-only">తంజావూరు గ్లాస్ పెయింటింగ్‌లు (7)</span>
+          <span class="en-only">Tanjore glass paintings (7)</span>
+          <span>₹1,68,000</span>
+        </div>
+        <div class="dc-total-row">
+          <span class="te-only">మొత్తం అంచనా</span><span class="en-only">Total Estimate</span>
+          <span>₹28,80,500</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span class="te-only">సేకరించిన నిధి (22%)</span><span class="en-only">Raised (22%)</span>
+            <span>₹6,33,710</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill chitra-bar"></div></div>
+        </div>
+
+        <div class="urgency-note">
+          <span class="te-only">⚠ అంచనా 2024-25 ఆర్థిక సంవత్సరానికి. GST (18%) వర్తించవచ్చు. నిర్మాణ పని (ఎలక్ట్రికల్, ప్లాస్టర్) ఆలయ నిర్వాహకులు చేయాలి.</span>
+          <span class="en-only">⚠ Estimate valid FY 2024-25. GST 18% applicable. Structural conservation (electrical, plaster) by temple management separately.</span>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier">
+            <span class="tier-label te-only">🖼 ఒక గోడ చిత్రం పునరుద్ధరణ</span>
+            <span class="tier-label en-only">🖼 Sponsor one wall painting</span>
+            <span class="tier-amount">₹6,78,125</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🎨 ఒక గ్లాస్ పెయింటింగ్ పునరుద్ధరణ</span>
+            <span class="tier-label en-only">🎨 One glass painting restored</span>
+            <span class="tier-amount">₹24,000</span>
+          </div>
+          <div class="tier">
+            <span class="tier-label te-only">🌟 మత్స్యావతార అట్ట పునర్జీవనం</span>
+            <span class="tier-label en-only">🌟 Matsyavatara ceiling rescue</span>
+            <span class="tier-amount">సంప్రదించండి</span>
+          </div>
+        </div>
+
+        <a href="mailto:dharmadhara.trust@gmail.com?subject=Chitrakootam Restoration Donation" class="dc-btn">
+          <span class="te-only">✦ చిత్రకూటానికి సహాయం చేయండి</span>
+          <span class="en-only">✦ Support Chitrakootam</span>
+        </a>
+        <a href="mailto:dharmadhara.trust@gmail.com" class="dc-btn-outline">
+          <span class="te-only">← నిధి తాజా స్థితి పొందండి</span>
+          <span class="en-only">← Request Fund Progress Update</span>
+        </a>
+        <div class="dc-contact">dharmadhara.trust@gmail.com<br><span style="opacity:.6;">80G Tax Exempt · AIC &amp; ICOM Standards</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     CAMPAIGN 4 — GAUSHALA
+══════════════════════════════════════════════ -->
+<section class="campaign" id="gaushala">
+<div class="container">
+  <div class="cam-header">
+    <div class="cam-icon-disc"><svg width="56" height="44" viewBox="0 0 220 170" id="gaushala-cow-h"></svg></div>
+    <div class="cam-header-text">
+      <div class="cam-label">Campaign 04 · <span class="te-only">గోశాల</span><span class="en-only">Gauśālā</span></div>
+      <h2 class="te-only">కామధేను గోశాల</h2>
+      <h2 class="en-only">Kāmadhenu Gauśālā</h2>
+      <div class="cam-sub te-only">దేశీయ జాతి గో సంరక్షణ — పంచ గవ్య సంప్రదాయం</div>
+      <div class="cam-sub en-only">Indigenous desi cow sanctuary — sustaining the Pañca-gavya tradition</div>
+    </div>
+  </div>
+  <div class="cam-body">
+    <div class="cam-story">
+      <div class="te-only">
+        <p>గోమాత అనేది కేవలం జంతువు కాదు — ఆమె యజ్ఞానికి ఆధారం, పంచ గవ్య సంప్రదాయానికి మూలం, గురుకుల విద్యార్థులకు పోషణ మరియు వైదిక జీవన విధానానికి కేంద్రం.</p>
+        <p>ఒంగోలు (Ongole), గిర్ (Gir), సాహివాల్ (Sahiwal) వంటి స్వదేశీయ దేశీ జాతి గోవులు మాత్రమే మన గోశాలలో ఉంటాయి. హైబ్రిడ్ జాతులు, జెర్సీ గోవులు కాదు — అసలైన భారతీయ వంశావళి మాత్రమే.</p>
+        <p>గో సేవ అత్యుత్తమ ధర్మ కార్యం. ఒక్క గోవు సంరక్షించడం వల్ల 33 కోట్ల దేవతలను సేవించినట్లు అవుతుందని పురాణాలు పేర్కొంటాయి.</p>
+      </div>
+      <div class="en-only">
+        <p>The Gomātā is not merely an animal — she is the foundation of Yajña (ritual), the source of the Pañca-gavya tradition, the nourishment of Gurukula students, and the centre of Vedic household life.</p>
+        <p>Only indigenous desi breeds — Ongole, Gir, Sahiwal — are maintained at the Gauśālā. No hybrid or Jersey breeds. These sacred cattle provide A2 milk, curd, ghee, and the five Pañca-gavya products essential to all ritual traditions.</p>
+        <p>Go-sevā (service to the cow) is among the highest Dharmic acts. The Purāṇas state that caring for one cow is equivalent to serving all 33 crore devas.</p>
+      </div>
+
+      <div class="cam-quote">
+        <span class="te-only">గావో విశ్వస్య మాతరః — గోవులు సమస్త విశ్వానికి మాతలు.</span>
+        <span class="en-only">Gāvo viśvasya mātaraḥ — The cows are the mothers of all the world.</span>
+        <p style="font-size:.78rem;margin-top:.3rem;opacity:.5;">— Atharva Veda</p>
+      </div>
+
+      <h3 class="te-only">గోశాల యొక్క ఆవశ్యకత</h3>
+      <h3 class="en-only">Why This Gauśālā Matters</h3>
+      <ul>
+        <li class="te-only">గురుకుల విద్యార్థులకు A2 పాలు, పెరుగు, నెయ్యి — వైదిక పోషణ</li>
+        <li class="en-only">A2 milk, curd, ghee for Gurukula students — Vedic nourishment</li>
+        <li class="te-only">యజ్ఞాలకు పంచ గవ్య సేకరణ — హోమ, అభిషేక, శాంతి కర్మలకు</li>
+        <li class="en-only">Pañca-gavya procurement for Yajñas — homa, abhiṣeka, śānti rituals</li>
+        <li class="te-only">గో మూత్రం, గోమయం — ఆయుర్వేద మరియు యజ్ఞ ఉపయోగాలకు</li>
+        <li class="en-only">Gomutra and gomaya — Āyurvedic and ritual applications</li>
+        <li class="te-only">స్వదేశీయ వంశావళి సంరక్షణ — అంతరించిపోతున్న జాతులను రక్షించడం</li>
+        <li class="en-only">Indigenous breed preservation — protecting endangered native lineages</li>
+        <li class="te-only">విద్యార్థులకు గో సేవ అనుభవం — జీవన్ ధర్మ అభ్యాసం</li>
+        <li class="en-only">Students experience Go-sevā daily — living Dharma education</li>
+      </ul>
+
+      <h3 class="te-only">నెలవారీ సంరక్షణ అవసరాలు</h3>
+      <h3 class="en-only">Monthly Maintenance Requirements</h3>
+      <ul>
+        <li class="te-only">మేత — పచ్చి గడ్డి, వరి పొట్టు, నూనె గింజలు పిండి</li>
+        <li class="en-only">Feed — green fodder, paddy straw, oil seed cake</li>
+        <li class="te-only">నీరు — తాజా, స్వచ్ఛమైన నీటి వ్యవస్థ నిర్వహణ</li>
+        <li class="en-only">Water — clean water infrastructure maintenance</li>
+        <li class="te-only">వైద్య సేవలు — నిపుణ పశువైద్యుని నెలవారీ తనిఖీలు</li>
+        <li class="en-only">Veterinary care — monthly professional check-ups and emergency treatment</li>
+        <li class="te-only">ఆవాసం — శుభ్రమైన, విశాలమైన గోశాల నిర్వహణ</li>
+        <li class="en-only">Shelter — clean, spacious housing maintenance and seasonal upkeep</li>
+        <li class="te-only">గోశాల విస్తరణ — మరిన్ని గోవులను ఆదరించేందుకు</li>
+        <li class="en-only">Expansion — to welcome more native cows and build a model Gauśālā</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="donate-card">
+        <div class="dc-title te-only">గో సేవా నిధి</div>
+        <div class="dc-title en-only">Go-Sevā Fund</div>
+        <div class="dc-sub te-only">నెలవారీ లేదా ఒకసారి విరాళం</div>
+        <div class="dc-sub en-only">Monthly sponsorship or one-time donation</div>
+
+        <div class="cow-tiers">
+          <div class="cow-tier">
+            <div class="ct-icon">🐄</div>
+            <div class="ct-name te-only">ఒక్క గోవు</div>
+            <div class="ct-name en-only">One Cow</div>
+            <div class="ct-amount">₹3,000/month</div>
+            <div class="ct-desc te-only">సంపూర్ణ మాసిక సంరక్షణ</div>
+            <div class="ct-desc en-only">Full monthly care</div>
+          </div>
+          <div class="cow-tier">
+            <div class="ct-icon">🐄🐄</div>
+            <div class="ct-name te-only">రెండు గోవులు</div>
+            <div class="ct-name en-only">Two Cows</div>
+            <div class="ct-amount">₹6,000/month</div>
+            <div class="ct-desc te-only">జంటగా రక్షించండి</div>
+            <div class="ct-desc en-only">Protect a pair</div>
+          </div>
+          <div class="cow-tier" style="grid-column:span 2;">
+            <div class="ct-icon">🏡</div>
+            <div class="ct-name te-only">గోశాల నిర్మాణం</div>
+            <div class="ct-name en-only">Gauśālā Infrastructure</div>
+            <div class="ct-amount">₹50,000+</div>
+            <div class="ct-desc te-only">ఆవాసం, నీటి వ్యవస్థ నిర్మాణం</div>
+            <div class="ct-desc en-only">Shelter, water system, fencing</div>
+          </div>
+        </div>
+
+        <div class="impact-box">
+          <h4 class="te-only">మీ విరాళం ఫలితం</h4>
+          <h4 class="en-only">Your Impact</h4>
+          <div class="impact-row"><span>₹3,000/month</span><span class="te-only">1 గోవు పూర్తి సంరక్షణ</span><span class="en-only">1 cow fully cared for</span></div>
+          <div class="impact-row"><span>₹500/month</span><span class="te-only">1 గోవు మేత నిధి</span><span class="en-only">1 cow's monthly feed</span></div>
+          <div class="impact-row"><span>₹1,100</span><span class="te-only">వైద్య సేవ ఒక నెల</span><span class="en-only">One month vet care</span></div>
+        </div>
+
+        <div class="urgency-note">
+          <span class="te-only">🐄 గోవులు జీవితాంతం సంరక్షించబడతాయి. నెలవారీ నిరంతర సహాయం అత్యంత విలువైనది.</span>
+          <span class="en-only">🐄 Every cow received receives lifelong sanctuary. Monthly recurring support is the most impactful contribution.</span>
+        </div>
+
+        <a href="mailto:dharmadhara.trust@gmail.com?subject=Gaushala Donation" class="dc-btn">
+          <span class="te-only">✦ గో సేవలో భాగస్వాములు కండి</span>
+          <span class="en-only">✦ Begin Your Go-Sevā</span>
+        </a>
+        <div class="dc-contact">dharmadhara.trust@gmail.com<br><span style="opacity:.6;">80G Tax Exempt · Lifelong sanctuary</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     TOTAL IMPACT
+══════════════════════════════════════════════ -->
+<section id="total-impact">
+<div class="container">
+  <span class="section-label" style="color:var(--gold);display:block;text-align:center;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.5rem;">✦ మొత్తం | Total Impact</span>
+  <h2 style="font-size:clamp(1.8rem,4vw,3rem);color:var(--goldlt);text-align:center;">
+    <span class="te-only">మీరు మద్దతిస్తున్నది</span>
+    <span class="en-only">What You Are Supporting</span>
+  </h2>
+  <div class="impact-total-grid">
+    <div class="it-card">
+      <div class="it-icon"><svg width="48" height="44" viewBox="0 0 130 110" id="imp-hamsa"></svg></div>
+      <div class="it-num te-only">12 సంవత్సరాలు</div>
+      <div class="it-num en-only">12 Years</div>
+      <div class="it-label te-only">సమగ్ర విద్యా ప్రాజెక్ట్</div>
+      <div class="it-label en-only">Integrated Gurukula</div>
+    </div>
+    <div class="it-card">
+      <div class="it-icon"><svg width="48" height="44" viewBox="0 0 100 100" id="imp-agni"></svg></div>
+      <div class="it-num te-only">లోక క్షేమం</div>
+      <div class="it-num en-only">Loka-Kṣema</div>
+      <div class="it-label te-only">సోమ యాగాలు</div>
+      <div class="it-label en-only">Soma Yāgas for All</div>
+    </div>
+    <div class="it-card">
+      <div class="it-icon"><svg width="48" height="48" viewBox="0 0 110 110" id="imp-padma"></svg></div>
+      <div class="it-num">₹28.8 L</div>
+      <div class="it-label te-only">చిత్రకూటం సంరక్షణ</div>
+      <div class="it-label en-only">Chitrakootam Conservation</div>
+    </div>
+    <div class="it-card">
+      <div class="it-icon"><svg width="58" height="44" viewBox="0 0 220 170" id="imp-dhenu"></svg></div>
+      <div class="it-num te-only">జీవితాంతం</div>
+      <div class="it-num en-only">Lifelong</div>
+      <div class="it-label te-only">గో సేవా గోశాల</div>
+      <div class="it-label en-only">Go-Sevā Sanctuary</div>
+    </div>
+  </div>
+  <p style="text-align:center;color:rgba(245,230,187,.35);font-size:.82rem;margin-top:3rem;" class="te-only">80G కింద ఆదాయపు పన్ను మినహాయింపు · విదేశీ విరాళాలు వర్తించే చట్టాల ప్రకారం · dharmadhara.trust@gmail.com</p>
+  <p style="text-align:center;color:rgba(245,230,187,.35);font-size:.82rem;margin-top:3rem;" class="en-only">Tax-exempt under 80G · Overseas donations subject to applicable regulations · dharmadhara.trust@gmail.com</p>
+  <div style="text-align:center;margin-top:2rem;">
+    <a href="index.html" style="color:rgba(201,150,42,.5);text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid rgba(201,150,42,.2);padding-bottom:.2rem;" class="te-only">← ముఖ పేజీకి తిరిగి వెళ్ళండి</a>
+    <a href="index.html" style="color:rgba(201,150,42,.5);text-decoration:none;font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid rgba(201,150,42,.2);padding-bottom:.2rem;" class="en-only">← Return to Main Website</a>
+  </div>
+</div>
+</section>
+
+<script>
+function setLang(lang){
+  document.documentElement.setAttribute('data-lang',lang);
+  document.querySelectorAll('#lang-switcher button').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`#lang-switcher button:${lang==='te'?'first':'last'}-child`).classList.add('active');
+  document.querySelectorAll('.te-only').forEach(e=>e.style.display=lang==='te'?'':'none');
+  document.querySelectorAll('.en-only').forEach(e=>e.style.display=lang==='en'?'':'none');
+}
+setLang('te');
+
+const ns='http://www.w3.org/2000/svg';
+function mk(t,a={}){const e=document.createElementNS(ns,t);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);return e;}
+function add(p,t,a={}){const e=mk(t,a);p.appendChild(e);return e;}
+
+function drawHiranya(svg,cx,cy,c1,c2,c3,bg,scale=1){
+  const rx0=78*scale,ry0=88*scale,rx1=60*scale,ry1=68*scale,rx2=42*scale,ry2=48*scale,rx3=26*scale,ry3=30*scale;
+  for(let i=0;i<8;i++){const a=(i*45-90)*Math.PI/180;add(svg,'line',{x1:String(cx+rx3*Math.cos(a)),y1:String(cy+ry3*Math.sin(a)),x2:String(cx+(rx0+14*scale)*Math.cos(a)),y2:String(cy+(ry0+14*scale)*Math.sin(a)),stroke:c1,'stroke-width':String(i%2===0?.8*scale:.4*scale),opacity:i%2===0?'0.18':'0.1'});}
+  [[rx0,ry0,'2',c1,'0.9'],[rx1,ry1,'1.2',c2,'0.6'],[rx2,ry2,'0.8',c3,'0.5'],[rx3,ry3,'0.6',c2,'0.4']].forEach(([rx,ry,sw,s,op])=>{add(svg,'ellipse',{cx:String(cx),cy:String(cy),rx:String(rx),ry:String(ry),fill:'none',stroke:s,'stroke-width':sw,opacity:op});});
+  for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180;const norm=rx0*ry0/Math.sqrt(ry0*ry0*Math.cos(a)*Math.cos(a)+rx0*rx0*Math.sin(a)*Math.sin(a));add(svg,'line',{x1:String(cx+norm*.88*Math.cos(a)),y1:String(cy+norm*.88*Math.sin(a)),x2:String(cx+norm*1.06*Math.cos(a)),y2:String(cy+norm*1.06*Math.sin(a)),stroke:c1,'stroke-width':String(i%3===0?1.3*scale:.65*scale),opacity:i%3===0?'0.75':'0.4'});}
+  add(svg,'ellipse',{cx:String(cx),cy:String(cy),rx:String(12*scale),ry:String(14*scale),fill:bg,stroke:c1,'stroke-width':String(1.2*scale)});
+  add(svg,'ellipse',{cx:String(cx),cy:String(cy),rx:String(7*scale),ry:String(8*scale),fill:c3,opacity:'0.5'});
+  add(svg,'ellipse',{cx:String(cx),cy:String(cy),rx:String(3*scale),ry:String(4*scale),fill:c1,opacity:'0.85'});
+  add(svg,'circle',{cx:String(cx),cy:String(cy),r:String(1.4*scale),fill:c1,opacity:'1'});
+}
+
+function drawHamsa(svg,c){
+  add(svg,'path',{d:'M10,104 Q35,100 65,104 Q95,108 120,104',stroke:c,'stroke-width':'0.7',fill:'none',opacity:'0.2'});
+  for(let i=0;i<5;i++){const x=18+i*18,p=i===2;add(svg,'path',{d:`M${x},100 C${x-5},${p?80:86} ${x+5},${p?78:84} ${x+9},100`,fill:c,opacity:p?'0.28':'0.18'});}
+  add(svg,'path',{d:'M22,88 C14,78 10,68 12,58 C14,50 18,50 22,56',fill:c,opacity:'0.6'});
+  add(svg,'path',{d:'M26,90 C20,80 18,70 21,60 C24,52 28,52 30,58',fill:c,opacity:'0.5'});
+  add(svg,'path',{d:'M31,91 C27,82 26,73 29,64 C32,57 36,57 37,63',fill:c,opacity:'0.4'});
+  add(svg,'path',{d:'M35,90 C24,90 14,82 13,72 C12,62 18,54 30,50 C42,46 62,44 78,48 C90,51 96,58 94,68 C92,78 84,88 72,91 C60,94 46,90 35,90 Z',fill:c,opacity:'0.9'});
+  add(svg,'path',{d:'M40,88 C52,84 68,83 80,86 C72,90 56,92 40,88 Z',fill:c,opacity:'0.55'});
+  add(svg,'path',{d:'M80,56 C88,52 96,44 100,34 C104,24 102,16 98,12 C100,10 106,12 108,18 C112,28 110,40 106,50 C102,60 94,66 86,68 Z',fill:c,opacity:'0.88'});
+  add(svg,'path',{d:'M92,12 C88,6 96,2 104,4 C110,6 114,12 112,18 C110,24 104,26 98,22 C94,19 92,16 92,12 Z',fill:c,opacity:'0.92'});
+  add(svg,'path',{d:'M110,10 C116,8 122,9 124,12 C122,14 116,14 110,14 Z',fill:c,opacity:'0.85'});
+  add(svg,'path',{d:'M110,14 C116,14 121,15 122,17 C118,18 112,17 110,14 Z',fill:c,opacity:'0.65'});
+  add(svg,'circle',{cx:'102',cy:'10',r:'3',fill:c,opacity:'0.4'});add(svg,'circle',{cx:'102',cy:'10',r:'1.8',fill:c,opacity:'0.6'});add(svg,'circle',{cx:'102',cy:'10',r:'0.8',fill:c,opacity:'0.9'});
+  add(svg,'path',{d:'M95,8 C94,4 96,2 98,3 C100,4 100,7 98,9 Z',fill:c,opacity:'0.5'});
+}
+
+function drawAgni(svg,c){
+  add(svg,'path',{d:'M20,82 L14,100 L86,100 L80,82 Z',fill:c,opacity:'0.7'});
+  add(svg,'rect',{x:'18',y:'76',width:'64',height:'8',fill:c,opacity:'0.75'});
+  add(svg,'rect',{x:'22',y:'70',width:'56',height:'8',fill:c,opacity:'0.65'});
+  const fls=[{x:22,base:70,h:40,t:4.5},{x:36,base:70,h:52,t:5.5},{x:50,base:70,h:62,t:6.5},{x:64,base:70,h:52,t:5.5},{x:78,base:70,h:40,t:4.5}];
+  fls.forEach(f=>{const tip=f.base-f.h;add(svg,'path',{d:`M${f.x-f.t},${f.base} C${f.x-f.t*1.3},${f.base-f.h*.35} ${f.x+f.t*.8},${f.base-f.h*.55} ${f.x},${tip} C${f.x-f.t*.5},${f.base-f.h*.5} ${f.x-f.t*1.1},${f.base-f.h*.25} ${f.x+f.t*1.2},${f.base-f.h*.12} C${f.x+f.t*1.1},${f.base-f.h*.4} ${f.x+f.t*.4},${f.base-f.h*.62} ${f.x},${tip} C${f.x+f.t*.3},${f.base-f.h*.55} ${f.x+f.t*1.3},${f.base-f.h*.3} ${f.x+f.t},${f.base} Z`,fill:c,opacity:'0.88'});});
+}
+
+function drawPadma(svg,c,cx=55,cy=55){
+  for(let i=0;i<8;i++){const a=i*45,rad=(a-90)*Math.PI/180;const pcx=cx+30*Math.cos(rad),pcy=cy+30*Math.sin(rad);const pe=mk('ellipse',{cx:String(pcx),cy:String(pcy),rx:'9',ry:'20',fill:c,opacity:i%2===0?'0.88':'0.72'});pe.setAttribute('transform',`rotate(${a},${pcx},${pcy})`);svg.appendChild(pe);}
+  for(let i=0;i<8;i++){const a=i*45+22.5,rad=(a-90)*Math.PI/180;const pcx=cx+18*Math.cos(rad),pcy=cy+18*Math.sin(rad);const pe=mk('ellipse',{cx:String(pcx),cy:String(pcy),rx:'6',ry:'12',fill:c,opacity:'0.52'});pe.setAttribute('transform',`rotate(${a},${pcx},${pcy})`);svg.appendChild(pe);}
+  add(svg,'circle',{cx:String(cx),cy:String(cy),r:'11',fill:'none',stroke:c,'stroke-width':'1.2',opacity:'0.6'});
+  for(let i=0;i<16;i++){const rad=(i*22.5-90)*Math.PI/180;add(svg,'circle',{cx:String(cx+7.5*Math.cos(rad)),cy:String(cy+7.5*Math.sin(rad)),r:'1',fill:c,opacity:'0.6'});}
+  add(svg,'circle',{cx:String(cx),cy:String(cy),r:'3.5',fill:c,opacity:'0.9'});
+}
+
+function drawCow(svg,c){
+  add(svg,'ellipse',{cx:'96',cy:'157',rx:'72',ry:'6',fill:c,opacity:'0.08'});
+  add(svg,'path',{d:'M 32,70 C 18,60 8,48 10,34 C 12,24 20,20 22,28 C 24,34 20,42 18,48',fill:'none',stroke:c,'stroke-width':'4','stroke-linecap':'round',opacity:'0.82'});
+  add(svg,'path',{d:'M 18,48 C 12,46 6,48 6,52 M 18,48 C 12,44 10,40 12,36 M 18,48 C 14,46 10,50 12,54',fill:'none',stroke:c,'stroke-width':'2','stroke-linecap':'round',opacity:'0.65'});
+  add(svg,'path',{d:'M 30,72 C 30,88 34,102 40,112 C 46,122 56,128 68,130 C 74,112 74,148 74,148 L 84,148 C 84,130 84,112 84,112 C 96,112 108,108 118,100 C 128,92 136,80 138,66 C 122,92 96,102 68,100 C 50,98 36,88 30,72 Z',fill:c,opacity:'0.88'});
+  add(svg,'path',{d:'M 30,72 C 28,58 32,42 42,32 C 52,22 66,16 82,14 C 96,12 112,16 124,26 C 136,36 142,50 140,64 C 138,78 130,90 118,98 C 106,106 90,110 74,108 C 58,106 44,98 36,86 C 32,80 30,76 30,72 Z',fill:c,opacity:'0.92'});
+  add(svg,'path',{d:'M 72,16 C 74,4 82,0 90,2 C 98,0 106,6 108,18 C 110,26 106,34 100,38 C 94,42 86,42 80,38 C 74,34 70,26 72,16 Z',fill:c,opacity:'0.95'});
+  add(svg,'path',{d:'M 72,20 C 68,22 62,26 56,32 M 108,20 C 114,26 122,34 132,44',fill:'none',stroke:c,'stroke-width':'12','stroke-linecap':'round',opacity:'0.92'});
+  add(svg,'path',{d:'M 132,30 C 140,34 152,44 158,56 C 162,64 162,74 158,82 C 154,90 146,94 138,92 C 132,90 128,84 126,76 C 122,66 122,52 126,42 C 128,36 130,32 132,30 Z',fill:c,opacity:'0.94'});
+  add(svg,'path',{d:'M 140,88 C 140,98 138,112 136,122 C 134,130 132,136 134,140 C 138,140 144,132 146,118 C 148,106 148,94 146,84 Z',fill:c,opacity:'0.65'});
+  add(svg,'path',{d:'M 138,34 C 144,28 154,26 164,30 C 174,34 180,44 180,54 C 180,64 176,74 168,80 C 160,86 150,86 142,80 C 134,74 130,62 132,52 C 133,44 136,38 138,34 Z',fill:c,opacity:'0.96'});
+  add(svg,'path',{d:'M 168,70 C 166,76 168,84 172,88 C 176,92 184,92 188,88 C 192,84 192,76 188,72 C 184,68 178,68 174,70 Z',fill:c,opacity:'0.8'});
+  add(svg,'ellipse',{cx:'174',cy:'76',rx:'3.2',ry:'2.4',fill:c,opacity:'0.38'});add(svg,'ellipse',{cx:'184',cy:'76',rx:'3.2',ry:'2.4',fill:c,opacity:'0.38'});
+  add(svg,'ellipse',{cx:'154',cy:'48',rx:'8',ry:'6.5',fill:c,opacity:'0.14'});add(svg,'ellipse',{cx:'154',cy:'48',rx:'6',ry:'5',fill:c,opacity:'0.25'});add(svg,'ellipse',{cx:'154',cy:'48',rx:'4.2',ry:'3.5',fill:c,opacity:'0.5'});add(svg,'ellipse',{cx:'154',cy:'48',rx:'2.8',ry:'2.2',fill:c,opacity:'0.8'});add(svg,'ellipse',{cx:'154',cy:'48',rx:'1.4',ry:'1.1',fill:c,opacity:'1'});
+  add(svg,'path',{d:'M 140,36 C 134,30 122,28 114,34 C 108,38 106,46 110,52 C 114,58 122,58 130,54 C 136,50 140,44 140,36 Z',fill:c,opacity:'0.78'});
+  add(svg,'path',{d:'M 162,28 C 168,22 178,20 184,26 C 188,30 188,38 184,42 C 180,46 174,46 170,42 C 166,38 162,32 162,28 Z',fill:c,opacity:'0.55'});
+  add(svg,'path',{d:'M 140,32 C 134,22 126,14 118,12 C 112,10 108,14 112,18 C 116,22 124,26 130,32',fill:'none',stroke:c,'stroke-width':'3.5','stroke-linecap':'round',opacity:'0.9'});
+  add(svg,'circle',{cx:'113',cy:'17',r:'2.5',fill:c,opacity:'0.7'});
+  add(svg,'path',{d:'M 162,26 C 168,16 176,10 184,8 C 190,6 194,10 192,16',fill:'none',stroke:c,'stroke-width':'2.8','stroke-linecap':'round',opacity:'0.65'});
+  add(svg,'path',{d:'M 136,98 C 136,106 134,116 132,128 C 130,138 128,144 128,148 L 140,148 C 140,144 142,136 144,126 C 146,114 148,104 148,100 Z',fill:c,opacity:'0.9'});
+  add(svg,'path',{d:'M 127,146 C 126,152 132,154 138,154 C 144,154 150,152 149,146 Z',fill:c,opacity:'0.72'});
+  add(svg,'path',{d:'M 122,98 C 122,106 120,116 118,128 C 116,138 114,144 114,148 L 124,148 C 124,144 126,136 128,126 C 130,114 130,106 128,96 Z',fill:c,opacity:'0.68'});
+  add(svg,'path',{d:'M 66,108 C 64,116 64,124 68,130 C 72,136 80,140 90,140 C 100,140 108,136 112,130 C 116,124 116,116 114,108 Z',fill:c,opacity:'0.74'});
+  [[72,138],[82,141],[98,141],[108,138]].forEach(([tx,ty])=>{add(svg,'path',{d:`M ${tx-2.5},${ty} C ${tx-2.5},${ty+8} ${tx+2.5},${ty+8} ${tx+2.5},${ty}`,fill:'none',stroke:c,'stroke-width':'3','stroke-linecap':'round',opacity:'0.6'});});
+  add(svg,'path',{d:'M 52,108 C 52,116 52,126 52,138 C 52,142 52,146 52,148 L 62,148 C 62,146 62,142 62,138 C 62,126 62,116 64,106 Z',fill:c,opacity:'0.88'});
+  add(svg,'path',{d:'M 51,146 C 50,152 56,154 62,154 C 68,154 72,152 71,146 Z',fill:c,opacity:'0.7'});
+  add(svg,'path',{d:'M 36,102 C 36,112 36,124 36,138 C 36,142 36,146 36,148 L 46,148 C 46,146 46,142 46,138 C 46,124 46,112 48,104 Z',fill:c,opacity:'0.68'});
+  add(svg,'path',{d:'M 35,146 C 34,152 40,154 46,154 C 52,154 56,152 55,146 Z',fill:c,opacity:'0.52'});
+  add(svg,'path',{d:'M 157,36 C 157,30 160,28 162,28 C 164,28 167,30 167,36',fill:'none',stroke:c,'stroke-width':'1.2','stroke-linecap':'round',opacity:'0.3'});
+  add(svg,'line',{x1:'162',y1:'28',x2:'162',y2:'22',stroke:c,'stroke-width':'1.2','stroke-linecap':'round',opacity:'0.3'});
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  // Hero logo
+  const fhSvg=document.getElementById('fh-logo');
+  const fd=mk('defs');const fg=mk('linearGradient',{id:'fhGrad',x1:'0',y1:'0',x2:'1',y2:'1'});add(fg,'stop',{offset:'0%','stop-color':'#D4A434'});add(fg,'stop',{offset:'100%','stop-color':'#B8841E'});fd.appendChild(fg);fhSvg.appendChild(fd);
+  add(fhSvg,'circle',{cx:'34',cy:'34',r:'32',fill:'url(#fhGrad)'});
+  drawHiranya(fhSvg,34,34,'#3A0E0E','#5C1A1A','rgba(58,14,14,0.3)','#C9962A',0.36);
+
+  // Campaign nav icons
+  const G='#C9962A';
+  drawHamsa(document.getElementById('cnav-hamsa'),G);
+  drawAgni(document.getElementById('cnav-agni'),G);
+  drawPadma(document.getElementById('cnav-padma'),G);
+  drawCow(document.getElementById('cnav-dhenu'),G);
+
+  // Campaign header icons
+  drawHamsa(document.getElementById('vidya-hamsa'),G);
+  drawAgni(document.getElementById('yajna-agni-h'),G);
+  drawPadma(document.getElementById('chitra-padma-h'),G);
+  drawCow(document.getElementById('gaushala-cow-h'),G);
+
+  // Impact section
+  drawHamsa(document.getElementById('imp-hamsa'),G);
+  drawAgni(document.getElementById('imp-agni'),G);
+  drawPadma(document.getElementById('imp-padma'),G);
+  drawCow(document.getElementById('imp-dhenu'),G);
+
+  // Progress bar
+  setTimeout(()=>{
+    document.querySelectorAll('.chitra-bar').forEach(el=>el.style.width='22%');
+  },600);
+});
+</script>
+</body>
+</html>
